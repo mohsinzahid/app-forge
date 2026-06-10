@@ -1,3 +1,3 @@
 import HUSHCore
 
-runTests(rnnoiseSmokeTests + floatRingBufferTests)
+runTests(rnnoiseSmokeTests + floatRingBufferTests + noiseGateTests)
