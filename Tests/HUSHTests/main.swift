@@ -6,4 +6,4 @@ let placeholderTests: [TestCase] = [
     }),
 ]
 
-runTests(placeholderTests)
+runTests(placeholderTests + rnnoiseSmokeTests)

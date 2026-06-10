@@ -6,8 +6,18 @@ let package = Package(
     platforms: [.macOS(.v14)],
     targets: [
         .target(
+            name: "RNNoiseC",
+            path: "App/RNNoise/vendor",
+            sources: ["src"],
+            publicHeadersPath: "include",
+            cSettings: [
+                .headerSearchPath("src"),
+                .headerSearchPath("include"),
+            ]
+        ),
+        .target(
             name: "HUSHCore",
-            dependencies: [],
+            dependencies: ["RNNoiseC"],
             path: "App/Core"
         ),
         // CLT-only environment (no Xcode → no XCTest/Testing modules):
