@@ -1,34 +1,24 @@
-# HUSH for Mac
+# app-forge 🔨
 
-System-wide AI noise cancellation: your mic → RNNoise + smart gate → a virtual
-"HUSH 2ch" microphone you select in Zoom / FaceTime / Discord / any app.
-Port of the HUSH Chrome extension; all processing is local.
+Apps and tools I build and ship — each project lives in its own folder with
+its own README, build instructions, and design docs.
 
-## Build & install (personal use)
+## Projects
 
-1. `Driver/build-driver.sh`          # clang only, no Xcode needed
-2. `Scripts/build-app.sh`
-3. `open dist/HUSH.app`              # grant mic access when prompted
-4. Click **Install Driver…** in the HUSH menu (admin password; restarts
-   coreaudiod) — or run `Scripts/install-driver.sh` yourself.
-5. In your call app, pick **HUSH 2ch** as the microphone.
+| Project | What it is | Platform | Status |
+|---|---|---|---|
+| [hush-mac](hush-mac/) | HUSH — system-wide AI noise cancellation (RNNoise + smart voice gate → virtual microphone) | macOS 14+ | ✅ Working |
 
-Strength slider = same behavior as the extension (default 75): below 30 is
-pure denoising, above adds a voice-activity gate. Monitor toggle lets you hear
-yourself processed.
+## Why one repo?
 
-Uninstall: `Scripts/uninstall-driver.sh`, delete `dist/HUSH.app`.
-
-## Tests
-
-`swift run hush-tests` — DSP math, ring buffers, WAV I/O, device enumeration
-(micro harness; this machine has CLT only, so no XCTest).
-`.build/debug/hush-process in.wav out.wav --strength 75` — offline listening
-harness (48 kHz WAV; convert with `afconvert -f WAVE -d LEI16@48000`).
+This is a forge, not a museum: new apps land here as folders, share conventions
+(spec → plan → tested implementation), and stay easy to find. Bigger projects
+may graduate to their own repos later.
 
 ## Licensing
 
-App code: yours. Vendored rnnoise 0.2: BSD-3-Clause. Vendored BlackHole
-v0.6.1 driver: GPL-3.0 — fine for personal use; rewrite from Apple's NullAudio
-sample (or accept GPL) before distributing. See
-`docs/superpowers/specs/2026-06-10-hush-mac-noise-cancellation-design.md`.
+Original code in this repository is MIT licensed (see [LICENSE](LICENSE)).
+Vendored third-party components keep their own licenses — each project's
+README documents them (e.g. `hush-mac` vendors rnnoise under BSD-3-Clause and
+builds its virtual-mic driver from GPL-3.0 BlackHole sources fetched at build
+time; prebuilt driver binaries are intentionally not distributed here).

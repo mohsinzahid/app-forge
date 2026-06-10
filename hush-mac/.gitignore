@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+dist/
+Driver/BlackHole/
+Driver/dist/
+App/RNNoise/upstream/
+.DS_Store
