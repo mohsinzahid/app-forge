@@ -8,6 +8,7 @@ its own README, build instructions, and design docs.
 | Project | What it is | Platform | Status |
 |---|---|---|---|
 | [hush-mac](hush-mac/) | HUSH — system-wide AI noise cancellation (RNNoise + smart voice gate → virtual microphone) | macOS 14+ | ✅ Working |
+| [hush-chrome](hush-chrome/) | HUSH — the original browser extension: mic noise cancellation for any website via a `getUserMedia` AudioWorklet pipeline | Chrome 111+ | ✅ Working |
 
 ## Why one repo?
 
