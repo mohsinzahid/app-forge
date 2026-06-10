@@ -32,5 +32,10 @@ let package = Package(
             dependencies: ["HUSHCore"],
             path: "App/CLI"
         ),
+        .executableTarget(
+            name: "HUSH",
+            dependencies: ["HUSHCore"],
+            path: "App/UI"
+        ),
     ]
 )
