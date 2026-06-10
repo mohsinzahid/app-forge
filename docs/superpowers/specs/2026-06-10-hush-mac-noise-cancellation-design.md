@@ -165,6 +165,30 @@ hush-mac/
   docs/superpowers/specs/
 ```
 
+## Changelog / execution deviations (2026-06-10)
+
+Environment: this Mac has Command Line Tools only (no Xcode). Adaptations:
+
+1. **Tests**: XCTest and swift-testing modules are unavailable without Xcode.
+   Tests run via a micro harness (`swift run hush-tests`) with the same cases
+   the plan specified. 21 passing, 1 skip (HUSH-device check until the driver
+   is installed).
+2. **Driver build**: `xcodebuild` unavailable → `Driver/build-driver.sh`
+   compiles BlackHole.c directly with clang (`-framework CoreAudio
+   -framework CoreFoundation -framework Accelerate`), instantiates the
+   Info.plist template, assembles `HUSH.driver`, ad-hoc signs.
+3. **rnnoise 0.2 ARM fix**: the release tarball omits Opus's `os_support.h`,
+   breaking the NEON path; added a shim header providing
+   OPUS_COPY/OPUS_MOVE/OPUS_CLEAR. No vendored sources modified.
+4. **WAV writer** rounds at the 32768 scale (plan's truncate-at-32767 failed
+   the roundtrip tolerance).
+5. **NoiseGate boundary test** expectation corrected (the first update already
+   moves gateGain 1 → 0.9788); implementation matches the worklet exactly.
+6. **HUSH.driver is bundled** into `HUSH.app/Contents/Resources` so the in-app
+   "Install Driver…" button works without the repo checkout.
+7. **Driver installation deferred to the user** (needs an admin password; no
+   sudo available to the agent session).
+
 ## Out of scope (v1)
 
 DeepFilterNet engine option, per-app enable/disable (HAL client PID
