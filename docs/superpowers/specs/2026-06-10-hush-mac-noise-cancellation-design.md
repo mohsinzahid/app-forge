@@ -20,8 +20,8 @@ browsers) by presenting a virtual microphone device.
 
 ## Success criteria
 
-1. A device named **"HUSH Microphone"** appears in System Settings → Sound and
-   in apps' mic pickers after a one-time driver install.
+1. A device named **"HUSH 2ch"** (name prefix "HUSH") appears in System
+   Settings → Sound and in apps' mic pickers after a one-time driver install.
 2. Selecting it in any app yields the user's physical mic audio with
    background noise removed, with the same perceived behavior as the Chrome
    extension at the same strength setting.
@@ -48,11 +48,16 @@ HUSHDriver.driver — AudioServerPlugIn at /Library/Audio/Plug-Ins/HAL/
 
 ### Component 1: HUSHDriver.driver (C)
 
-- AudioServerPlugIn modeled on Apple's public "NullAudio / audio server driver
-  plug-in" sample (permissive license). BlackHole consulted as reference only —
-  no GPL code copied.
-- One device: name `HUSH Microphone`, UID `HUSH_Device_UID`, manufacturer
-  `HUSH`.
+- AudioServerPlugIn vendored from BlackHole (GPL-3.0), pinned at a known tag
+  and renamed via its supported build-time defines (`kDriver_Name="HUSH"`,
+  custom bundle ID). Rationale: battle-tested on current macOS releases,
+  drastically de-risks the hardest component. GPL-3.0 is acceptable because
+  this build is personal-use only (GPL obligations trigger on distribution);
+  if the app is ever distributed, the driver must be rewritten from Apple's
+  permissive NullAudio sample or GPL compliance accepted. Device will appear
+  as "HUSH 2ch".
+- One device, displayed as `HUSH 2ch`; the app locates it by name prefix
+  `HUSH` (and its UID once discovered).
 - Fixed format: 48 000 Hz, 2 channels, Float32 interleaved. One output stream
   and one input stream sharing a loopback ring buffer (~16 384 frames). What
   the app plays to the output stream is what other apps read from the input
